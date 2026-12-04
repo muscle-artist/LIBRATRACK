@@ -1,0 +1,52 @@
+B101|Python Crash Course|Eric Matthes|Programming|True|1|||None
+B102|Clean Code|Robert Martin|Technology|True|1|||None
+B103|Atomic Habits|James Clear|Self Help|True|1|||None
+B104|The Alchemist|Tom Holland|Sci-fi|True|0|||None
+B105|The Pragmatic Programmer|Andrew Hunt|Programming|True|0|||None
+B106|Introduction to Algorithms|Thomas H Cormen|Programming|True|1|||None
+B107|Head First Java|Kathy Sierra|Programming|True|0|||None
+B108|Python for Data Analysis|Wes McKinney|Programming|True|0|||None
+B109|Automate the Boring Stuff with Python|Al Sweigart|Programming|True|0|||None
+B110|Learning Python|Mark Lutz|Programming|True|0|||None
+B111|Effective Python|Brett Slatkin|Programming|True|0|||None
+B112|Fluent Python|Luciano Ramalho|Programming|False|1|19-11-2026|01-12-2026|M105
+B113|Eloquent JavaScript|Marijn Haverbeke|Programming|True|0|||None
+B114|JavaScript: The Good Parts|Douglas Crockford|Programming|False|1|03-12-2026|17-12-2026|M104
+B115|You Don't Know JS|Kyle Simpson|Programming|True|0|||None
+B116|The C Programming Language|Brian Kernighan|Programming|True|0|||None
+B117|C Programming Absolute Beginner's Guide|Greg Perry|Programming|True|1|||None
+B118|C++ Primer|Stanley Lippman|Programming|True|0|||None
+B119|Effective C++|Scott Meyers|Programming|False|1|03-12-2026|17-12-2026|M101
+B120|The Art of Computer Programming|Donald Knuth|Technology|True|0|||None
+B121|Design Patterns|Erich Gamma|Technology|True|0|||None
+B122|Refactoring|Martin Fowler|Technology|True|0|||None
+B123|Code Complete|Steve McConnell|Programming|True|0|||None
+B124|Clean Architecture|Robert C Martin|Technology|True|0|||None
+B125|The Mythical Man-Month|Frederick Brooks|Technology|True|0|||None
+B126|Structure and Interpretation of Computer Programs|Harold Abelson|Programming|True|0|||None
+B127|Operating System Concepts|Abraham Silberschatz|Technology|True|0|||None
+B128|Computer Networking: A Top-Down Approach|James Kurose|Technology|True|0|||None
+B129|Computer Organization and Design|David Patterson|Technology|True|0|||None
+B130|Database System Concepts|Abraham Silberschatz|Technology|True|0|||None
+B131|The Web Application Hacker's Handbook|Dafydd Stuttard|Technology|True|0|||None
+B132|Hacking: The Art of Exploitation|Jon Erickson|Technology|True|0|||None
+B133|The Phoenix Project|Gene Kim|Technology|True|0|||None
+B134|Site Reliability Engineering|Betsy Beyer|Technology|True|0|||None
+B135|Algorithms to Live By|Brian Christian|Technology|True|0|||None
+B136|Artificial Intelligence: A Modern Approach|Stuart Russell|Technology|True|0|||None
+B137|Deep Learning|Ian Goodfellow|Technology|True|0|||None
+B138|Hands-On Machine Learning|Aurélien Géron|Technology|True|0|||None
+B139|Machine Learning Yearning|Andrew Ng|Technology|True|0|||None
+B140|The Hundred-Page Machine Learning Book|Andriy Burkov|Technology|True|0|||None
+B141|Superintelligence|Nick Bostrom|Technology|True|0|||None
+B142|Life 3.0|Max Tegmark|Science|True|0|||None
+B143|The Alignment Problem|Brian Christian|Technology|True|0|||None
+B144|Weapons of Math Destruction|Cathy O'Neil|Technology|True|0|||None
+B145|The Innovators|Walter Isaacson|Technology|True|0|||None
+B146|Steve Jobs|Walter Isaacson|Biography|True|0|||None
+B147|Elon Musk|Walter Isaacson|Biography|True|0|||None
+B148|The Everything Store|Brad Stone|Business|True|0|||None
+B149|Zero to One|Peter Thiel|Business|True|0|||None
+B150|The Lean Startup|Eric Ries|Business|True|0|||None
+B151|Introduction to Algorithms|Thomas Cormen|Computer Science|True|0|||None
+B152|12345678|12345|Maths|True|0|||None

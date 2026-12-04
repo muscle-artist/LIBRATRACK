@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LIBRATRACK | Library Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">L</span>
+                <div>
+                    <h2>LIBRATRACK</h2>
+                    <p>COLLEGE LIBRARY</p>
+                </div>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav>
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#" class="nav-link" data-page="books">
+                    <span>▤</span> All Books
+                </a>
+                <a href="#" class="nav-link" data-page="members">
+                    <span>♙</span> Members
+                </a>
+                <a href="#" class="nav-link" data-page="issue">
+                    <span>⇄</span> Issue & Return
+                </a>
+                <a href="#" class="nav-link" data-page="overdue">
+                    <span>◷</span> Overdue Books
+                </a>
+            </nav>
+
+
+            <div class="sidebar-footer">
+                <p>YOUR DIGITAL LIBRARY</p>
+                <h3>Read. Learn. Grow.</h3>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="date-label" id="current-date"></p>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">L</div>
+                    <div>
+                        <h4>Library Admin</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+
+            </header>
+            
+        <div id="dashboard-view" class="page-view">
+            <!-- WELCOME SECTION -->
+
+            <section class="welcome-section">
+
+                <div>
+                    <p class="welcome-label">WELCOME TO YOUR LIBRARY</p>
+
+                    <h2>A world of knowledge,<br>
+                        just one click away.</h2>
+
+                    <p class="welcome-description">
+                        Manage your books, members and library activities
+                        all in one place.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">
+                    <span>✦</span>
+                    <div class="book-stack">▤</div>
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR LIBRARY AT A GLANCE</p>
+                        <h2>Overview</h2>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Books</span>
+                            <span class="stat-icon green">▤</span>
+                        </div>
+
+                        <h2 id="total-books">--</h2>
+                        <p>Books in collection</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Members</span>
+                            <span class="stat-icon orange">♙</span>
+                        </div>
+
+                        <h2 id="total-members">--</h2>
+                        <p>Registered members</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Books Issued</span>
+                            <span class="stat-icon blue">⇄</span>
+                        </div>
+
+                        <h2 id="total-issued">--</h2>
+                        <p>Currently borrowed</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Available Books</span>
+                            <span class="stat-icon sage">✓</span>
+                        </div>
+
+                        <h2 id="total-available">--</h2>
+                        <p>Ready to borrow</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT BOOKS -->
+
+            <section class="books-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">EXPLORE YOUR COLLECTION</p>
+                        <h2>Library Collection</h2>
+                    </div>
+
+                    <span class="view-all">Recently added</span>
+                </div>
+
+                <div id="books-container" class="books-container">
+
+                    <p>Loading books...</p>
+
+                </div>
+
+            </section>
+        </div>
+
+<!-- ALL BOOKS PAGE -->
+
+<section id="books-view" class="page-view" hidden>
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR COMPLETE COLLECTION</p>
+            <h2>All Books</h2>
+            <p class="page-description">
+                Discover and manage your library collection.
+            </p>
+        </div>
+
+        <button class="primary-button" id="open-add-book">
+            + Add New Book
+        </button>
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="catalogue-controls">
+
+        <input
+            type="text"
+            id="book-search"
+            placeholder="Search by title, author or category..."
+        >
+
+        <select id="book-filter">
+            <option value="all">All Books</option>
+            <option value="available">Available</option>
+            <option value="borrowed">Borrowed</option>
+        </select>
+
+    </div>
+
+
+    <p id="book-count" class="book-count"></p>
+
+
+    <!-- BOOK CARDS -->
+
+    <div id="all-books-container" class="books-container">
+
+        <p>Loading books...</p>
+
+    </div>
+
+</section>
+<!-- MEMBERS VIEW -->
+<section id="members-view" class="page-view" hidden>
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR LIBRARY COMMUNITY</p>
+            <h2>Members</h2>
+            <p class="page-description">
+                Manage and explore your registered library members.
+            </p>
+        </div>
+
+        <button class="primary-button" id="open-add-member">
+            + Add New Member
+        </button>
+    </div>
+
+    <div class="catalogue-controls">
+        <input
+            type="text"
+            id="member-search"
+            placeholder="Search by member name or ID..."
+        >
+    </div>
+
+    <p id="member-count" class="book-count"></p>
+
+    <div id="all-members-container" class="books-container">
+        <p>Loading members...</p>
+    </div>
+
+</section>
+
+<!-- ISSUE & RETURN VIEW -->
+<section id="issue-view" class="page-view" hidden>
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">BORROWING MANAGEMENT</p>
+            <h2>Issue & Return</h2>
+            <p class="page-description">
+                Manage book borrowing and returns.
+            </p>
+        </div>
+    </div>
+
+    <div class="transaction-grid">
+
+        <!-- ISSUE BOOK -->
+        <div class="transaction-card">
+
+            <p class="eyebrow">NEW TRANSACTION</p>
+            <h2>Issue a Book</h2>
+            <p class="page-description">
+                Register a book borrowing for a member.
+            </p>
+
+            <form id="issue-book-form">
+
+                <label for="issue-book-select">Select Book</label>
+                <select id="issue-book-select" required>
+                    <option value="">Loading books...</option>
+                </select>
+
+                <label for="issue-member-select">Select Member</label>
+                <select id="issue-member-select" required>
+                    <option value="">Loading members...</option>
+                </select>
+
+                <p id="issue-message" class="form-message"></p>
+
+                <button type="submit" class="primary-button submit-button">
+                    Issue Book
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- RETURN BOOK -->
+        <div class="transaction-card">
+
+            <p class="eyebrow">COMPLETE TRANSACTION</p>
+            <h2>Return a Book</h2>
+            <p class="page-description">
+                Process a borrowed book return.
+            </p>
+
+            <form id="return-book-form">
+
+                <label for="return-book-select">Select Book</label>
+                <select id="return-book-select" required>
+                    <option value="">Loading borrowed books...</option>
+                </select>
+
+                <label for="return-member-select">Select Member</label>
+                <select id="return-member-select" required>
+                    <option value="">Loading members...</option>
+                </select>
+
+                <p id="return-message" class="form-message"></p>
+
+                <button type="submit" class="primary-button submit-button">
+                    Return Book
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OVERDUE BOOKS VIEW -->
+<section id="overdue-view" class="page-view" hidden>
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ATTENTION REQUIRED</p>
+            <h2>Overdue Books</h2>
+            <p class="page-description">
+                Track late returns and outstanding fines.
+            </p>
+        </div>
+    </div>
+
+    <!-- OVERDUE STATISTICS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Overdue Books</p>
+            <h2 id="overdue-total">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Outstanding Fines</p>
+            <h2 id="overdue-fines">₹0</h2>
+        </div>
+
+    </div>
+
+    <!-- OVERDUE BOOK LIST -->
+    <div class="section-heading">
+        <div>
+            <h2>Pending Returns</h2>
+            <p class="page-description">
+                Books that have passed their due dates.
+            </p>
+        </div>
+    </div>
+
+    <div id="overdue-container" class="books-container">
+        <p>Loading overdue books...</p>
+    </div>
+
+</section>
+
+
+<!-- ADD MEMBER MODAL -->
+<div class="modal" id="add-member-modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">GROW YOUR COMMUNITY</p>
+                <h2>Register a Member</h2>
+            </div>
+
+            <button class="close-button" id="close-add-member">
+                &times;
+            </button>
+        </div>
+
+        <form id="add-member-form">
+
+            <label for="new-member-id">Member ID</label>
+            <input
+                type="text"
+                id="new-member-id"
+                placeholder="Example: M105"
+                required
+            >
+
+            <label for="new-member-name">Full Name</label>
+            <input
+                type="text"
+                id="new-member-name"
+                placeholder="Enter member name"
+                required
+            >
+
+            <p id="member-form-message" class="form-message"></p>
+
+            <button type="submit" class="primary-button submit-button">
+                Register Member
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ADD BOOK POPUP -->
+
+<div class="modal" id="add-book-modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">EXPAND YOUR COLLECTION</p>
+                <h2>Add a New Book</h2>
+            </div>
+
+            <button class="close-button" id="close-add-book">
+                &times;
+            </button>
+        </div>
+
+
+        <form id="add-book-form">
+
+            <label for="new-book-id">Book ID</label>
+            <input
+                type="text"
+                id="new-book-id"
+                placeholder="Example: B201"
+                required
+            >
+
+            <label for="new-book-title">Book Title</label>
+            <input
+                type="text"
+                id="new-book-title"
+                placeholder="Enter book title"
+                required
+            >
+
+            <label for="new-book-author">Author</label>
+            <input
+                type="text"
+                id="new-book-author"
+                placeholder="Enter author name"
+                required
+            >
+
+            <label for="new-book-category">Category</label>
+            <input
+                type="text"
+                id="new-book-category"
+                placeholder="Example: Programming"
+                required
+            >
+
+            <p id="form-message" class="form-message"></p>
+
+            <button type="submit" class="primary-button submit-button">
+                Save Book
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+            <footer>
+                <p>LIBRATRACK © 2026 · Made for curious minds.</p>
+            </footer>
+
+        </main>
+
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
